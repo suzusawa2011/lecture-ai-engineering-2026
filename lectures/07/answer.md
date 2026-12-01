@@ -14,18 +14,6 @@ aws logs tail "/aws/lambda/$(terraform output -raw chat_lambda_function_name)" -
   --filter-pattern '?"Using model" ?"Bedrock response" ?REPORT'
 EQZILL2DXSXUU
 HTTP/2 401 
-content-type: application/json
-content-length: 26
-date: Tue, 01 Dec 2026 12:45:36 GMT
-x-amz-apigw-id: HtMppG05IAMEsPw=
-x-amzn-requestid: cffaf601-d8b7-41a4-b30e-140dac4dc90c
-access-control-allow-origin: *
-access-control-allow-headers: Content-Type,X-Amz-Date,Authorization,X-Api-Key,X-Amz-Security-Token
-x-amzn-errortype: UnauthorizedException
-x-cache: Error from cloudfront
-via: 1.1 c7a802893bc68e0ee542d0b18d692fce.cloudfront.net (CloudFront)
-x-amz-cf-pop: SIN2-P9
-x-amz-cf-id: Vh51txtFtFC8hprz2YIXAdDE-v7DvsXHtZIYnETVPAxsSJP5_qINew==
 
 - STEP 3 の plan の最後の行：`Plan: 1 to add, 0 to change, 1 to destroy.`
 - STEP 3 の plan のうち、`aws_lambda_function.chat` のブロック（`# aws_lambda_function.chat will be created` の行から、対応する `}` まで）：
@@ -35,30 +23,8 @@ x-amz-cf-id: Vh51txtFtFC8hprz2YIXAdDE-v7DvsXHtZIYnETVPAxsSJP5_qINew==
 ```
 
 - STEP 4 の apply の最後の行：
-(aie2026-exercises) @suzusawa2011 ➜ /workspaces/lecture-ai-engineering-2026/simplechat/terraform (lec07) $ terraform apply day7.tfplan
-aws_cognito_user.allowed[0]: Destroying... [id=us-east-1_kCPwCPyQa/navysapphire9@google.com]
-aws_cognito_user.allowed[0]: Destruction complete after 1s
-aws_cognito_user.allowed[0]: Creating...
-aws_cognito_user.allowed[0]: Creation complete after 1s [id=us-east-1_kCPwCPyQa/navysapphire9@gmail.com]
-Releasing state lock. This may take a few moments...
 
 Apply complete! Resources: 1 added, 0 changed, 1 destroyed.
-
-Outputs:
-
-api_gateway_url = "https://4g70zxqw2b.execute-api.us-east-1.amazonaws.com/prod/"
-aws_account_id = "053038338791"
-aws_region = "us-east-1"
-chat_api_endpoint = "https://4g70zxqw2b.execute-api.us-east-1.amazonaws.com/prod/chat"
-chat_lambda_function_name = "simplechat-chat"
-cloudfront_distribution_id = "EQZILL2DXSXUU"
-cloudfront_url = "https://d1eid6hh5wh92r.cloudfront.net"
-model_id = "us.amazon.nova-lite-v1:0"
-user_pool_client_id = "52odphq2fhjlmhod7u2mjbf3ic"
-user_pool_id = "us-east-1_kCPwCPyQa"
-website_bucket_name = "simplechat-web-038d46d0cc15e6c7e10b912cd8"
-(aie2026-exercises) @suzusawa2011 ➜ /workspaces/lecture-ai-engineering-2026/simplechat/terraform (lec07)
-
 
 - STEP 4 の `cloudfront_distribution_id`："EQZILL2DXSXUU"
 
